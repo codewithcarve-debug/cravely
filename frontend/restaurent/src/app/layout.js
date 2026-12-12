@@ -1,5 +1,5 @@
 import "./globals.css";
-import "react-phone-number-input/style.css";
+// import "react-phone-number-input/style.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
