@@ -1,0 +1,42 @@
+services:
+  # Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cravely-backend
+    ports:
+      - "8000:8000"
+
+  # Frontend
+  customer-app:
+    build:
+      context: ./frontend/customer-app
+      dockerfile: Dockerfile
+    container_name: cravely-customer
+    ports:
+      - "3001:3000"
+
+  delivery-app:
+    build:
+      context: ./frontend/delivery-app
+      dockerfile: Dockerfile
+    container_name: cravely-delivery
+    ports:
+      - "3002:3000"
+
+  restaurent:
+    build:
+      context: ./frontend/restaurent
+      dockerfile: Dockerfile
+    container_name: cravely-restaurent
+    ports:
+      - "3003:3000"
+
+  admin:
+    build:
+      context: ./frontend/admin
+      dockerfile: Dockerfile
+    container_name: cravely-admin
+    ports:
+      - "3004:3000"

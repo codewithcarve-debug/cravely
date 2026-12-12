@@ -1,0 +1,17 @@
+html , body{
+    height: 100%;
+    overflow: hidden;
+}
+
+body{
+    overflow-y: auto !important;
+}
+
+
+
+
+@media(max-width: 768px){
+    .h-mob-auto{
+        height: auto !important;
+    }
+}

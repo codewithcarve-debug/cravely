@@ -1,69 +1,89 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import { Button, Col, Container, Row } from 'react-bootstrap';
+import Image from 'next/image';
+import styles from './login.module.scss'
+import Fontawesome from '@/components/Fontawesome';
+import LoginForm from '@/components/LoginForm';
+import { useState } from 'react';
+import MobileLogin from '@/components/MobileLogin';
 
 export default function Home() {
+  const [isPhoneLogin, setIsPhoneLogin] = useState(false)
+  const [mobileBackButton, setMobileBackButton] = useState(true)
+
+  const togglwMobileBackButton = (val) => {
+    setMobileBackButton(val)
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <Container as="main" fluid={true} className='h-100 h-mob-auto'>
+      <Row className='h-100 h-mob-auto'>
+        <Col sm={12} md={5} className='h-100 h-mob-auto g-0'>
+          <div className={styles.loginBannerImg}>
             <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="https://themes.pixelstrap.com/zomo-app/assets/images/background/login-img.jpg"
+              alt="Login background"
+              width={1200}
+              height={800}
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <div className={`${styles.sauceDrips} d-md-none`}>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </Col>
+        <Col sm={12} md={7} className='h-100 h-mob-auto g-0'>
+          <div className='d-flex align-items-center justify-content-center flex-column h-100 h-mob-auto text-center pt-3 '>
+            <div className={styles.loginWrapper}>
+              <h1>Welcome Back!</h1>
+              <p className='text-muted small w-80 mx-auto'>Your next delicious experience is waiting for you.</p>
+
+              {
+                !isPhoneLogin && (
+                  <>
+                    <div className={`${styles.otherLogin} mx-auto`}>
+                      <Button variant='outline-secondary'>
+                        <Fontawesome type='brands' icon='apple' />
+                        Apple
+                      </Button>
+                      <Button variant='outline-secondary'>
+                        <Fontawesome type='brands' icon='google' />
+                        Google
+                      </Button>
+                      <Button variant='outline-secondary' onClick={() => setIsPhoneLogin(true)}>
+                        <Fontawesome type='solid' icon='phone' />
+                        Phone
+                      </Button>
+                    </div>
+
+                    <div className='or'></div>
+                  </>
+                )
+              }
+
+              {
+                !isPhoneLogin ? (
+                  <LoginForm />
+                ) : (<>
+                  <MobileLogin togglwMobileBackButton={togglwMobileBackButton} />
+
+                  {
+                    mobileBackButton && (
+                      <Button variant='outline-primary' className='btn-icon mt-3' onClick={() => setIsPhoneLogin(false)}>
+                        <Fontawesome type='solid' icon='chevron-left' />
+                      </Button>
+                    )
+                  }
+
+                </>)
+              }
+            </div>
+          </div>
+        </Col>
+      </Row>
+    </Container>
   );
 }

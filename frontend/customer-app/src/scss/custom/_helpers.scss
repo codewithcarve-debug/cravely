@@ -1,0 +1,26 @@
+.or {
+    display: block;
+    position: relative;
+    width: 50%;
+    margin: 10px auto;
+
+    &::before {
+        content: "";
+        border-top: 1px solid #dfdfdf;
+        width: 100%;
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+    }
+
+    &::after {
+        content: "or";
+        position: relative;
+        z-index: 1;
+        background: #fff;
+        padding: 5px 10px;
+        text-transform: capitalize;
+        font-size: 14px;
+    }
+}

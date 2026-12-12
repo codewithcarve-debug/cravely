@@ -13,6 +13,7 @@ export default function Home() {
           height={20}
           priority
         />
+        <h1>Restaurent App</h1>
         <div className={styles.intro}>
           <h1>
             To get started, edit the{" "}
