@@ -8,11 +8,13 @@ from app.core.config import (
 )
 
 from app.models.user_md import UserPII
-from app.schema.user import UserResponse, EmailUserCreate, MobileUserCreate, AuthResponse
+from app.schema.user import UserResponse, EmailUserCreate, MobileUserCreate, AuthResponse, OTPResponse
 from app.schema.common import APIResponse
 from app.core import status_codes
 from app.core.jwt import create_access_token
 import phonenumbers
+import secrets
+from datetime import datetime, timedelta, timezone
 
 def normalize_mobile_number(mobile_no: str, country: str) -> str:
     try:
@@ -82,3 +84,15 @@ def create_or_fetch_or_login_user(user: EmailUserCreate | MobileUserCreate, db: 
             status_code=status_codes.INTERNAL_SERVER_ERROR,
             detail="Unable to create or fetch user"
         )
+
+
+def generate_otp() -> APIResponse[OTPResponse]:
+    otp = str(secrets.randbelow(900000) + 100000)
+    expires_at = datetime.now(timezone.utc) + timedelta(minutes=10)
+
+    return APIResponse(
+                status="success",
+                code=status_codes.SUCCESS,
+                message="Otp generated successfully",
+                data={"otp": otp, "expire_at": expires_at}
+            )

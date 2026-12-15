@@ -14,6 +14,10 @@ class MobileUserCreate(BaseModel):
     mobile_no: str
     region: str
 
+class OTPResponse(BaseModel):
+    otp: str
+    expire_at: datetime
+
 class EmailUserCreate(BaseModel):
     email: EmailStr
     password: str | None = None
