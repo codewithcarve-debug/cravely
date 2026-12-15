@@ -1,0 +1,8 @@
+S.No    Name                Description
+1       CUSTOMER            Customer who places food orders
+2       SUPER_ADMIN         Full platform control
+3       ADMIN               Platform administrator
+4       DELIVERY_PARTNER    Delivery partner
+5       RESTAURANT_OWNER    Restaurant owner
+6       RESTAURANT_MANAGER  Restaurant manager
+7       RESTAURANT_STAFF    Restaurant staff

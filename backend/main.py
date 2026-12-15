@@ -1,24 +1,23 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api.router import router
 
 app = FastAPI(
     title="Cravely API",
-    description="Food Delivery Platform API",
+    description="Online Food Platform API",
     version="1.0.0"
 )
 
-@app.get("/")
-def home():
-    return {
-        "message": "Welcome to Cravely API",
-        "status": "success"
-    }
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy"
-    }
+app.include_router(router)
 
 
 if __name__ == "__main__":
